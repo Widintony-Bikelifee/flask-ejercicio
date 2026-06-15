@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Mis Tareas</h1>
+
+    <!-- Formulario para agregar tareas-->
+    <form action="{{ url_for('agregar') }}" method="POST">
+        <input type="text" name="tarea" placeholder="Nueva tarea" required>
+        <button type="submit">Agregar</button>
+    </form>
+
+    <!--Lista dinámica-->
+    <ul>
+        {% for tarea in tareas %}
+            <li>
+                {% if tarea.completada %}
+                    <s>{{ tarea.texto }}</s>
+                {% else %}
+                    {{ tarea.texto }}
+                {% endif %}
+
+                <!--Botón completar-->
+                <a href="{{ url_for('completar', indice=loop.index0) }}" style="color: green; margin-left: 10px;">
+                    Marcar
+                </a>
+
+                <!--Botón eliminar-->
+                <a href="{{ url_for('eliminar', indice=loop.index0) }}" style="color: red; margin-left: 10px;">
+                    Eliminar
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
